@@ -9,9 +9,9 @@ import { useAiGenerate } from "@/hooks/use-ai-stream";
 export const Route = createFileRoute("/meetings")({
   head: () => ({
     meta: [
-      { title: "Meeting Notes Summarizer — AI Workplace Productivity Assistant" },
+      { title: "Meeting Notes Summarizer — Workplace Productivity Assistant" },
       { name: "description", content: "Turn raw meeting notes into summaries, decisions and action items." },
-      { property: "og:title", content: "Meeting Notes Summarizer — AI Workplace Productivity Assistant" },
+      { property: "og:title", content: "Meeting Notes Summarizer — Workplace Productivity Assistant" },
       { property: "og:description", content: "Turn raw meeting notes into summaries, decisions and action items." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

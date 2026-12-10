@@ -88,14 +88,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "AI Workplace Productivity Assistant" },
-      { name: "description", content: "Automate emails, meeting summaries, task planning and research with AI." },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "AI Workplace Productivity Assistant" },
-      { property: "og:description", content: "Automate emails, meeting summaries, task planning and research with AI." },
+      { title: "AI-Powered Workplace Productivity Assistant" },
+      { name: "description", content: "A single AI workspace for professional emails, meeting summaries, task planning, and wellbeing support." },
+      { name: "author", content: "Afiyyah Majiet" },
+      { property: "og:title", content: "AI-Powered Workplace Productivity Assistant" },
+      { property: "og:description", content: "A single AI workspace for professional emails, meeting summaries, task planning, and wellbeing support." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -143,7 +142,7 @@ function RootComponent() {
             <header className="sticky top-0 z-10 flex h-12 items-center gap-3 border-b border-border bg-background px-4">
               <SidebarTrigger />
               <div className="hidden items-center gap-2 text-sm sm:flex">
-                <span className="text-muted-foreground">Workspace</span>
+                <span className="text-muted-foreground">Workday Copilot</span>
                 <span className="text-border">/</span>
                 <span className="font-medium text-foreground">{currentPage?.title ?? "Workspace"}</span>
               </div>

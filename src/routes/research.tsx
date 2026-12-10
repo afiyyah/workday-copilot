@@ -1,45 +1,56 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Search } from "lucide-react";
-import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Field, SelectField, ToolLayout } from "@/components/app/tool-layout";
 import { useAiGenerate } from "@/hooks/use-ai-stream";
 
 export const Route = createFileRoute("/research")({
-  head: () => ({
-    meta: [
-      { title: "AI Research Assistant — AI Workplace Productivity Assistant" },
-      { name: "description", content: "Get structured research briefings on any business topic." },
-      { property: "og:title", content: "AI Research Assistant — AI Workplace Productivity Assistant" },
-      { property: "og:description", content: "Get structured research briefings on any business topic." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => ({ meta: [{ title: "AI Research Assistant — Workplace Productivity Assistant" }] }),
   component: ResearchPage,
 });
 
 function ResearchPage() {
   const ai = useAiGenerate("research");
-  const [topic, setTopic] = useState("");
-  const [context, setContext] = useState("");
+  const [sourceType, setSourceType] = useState("Topic");
+  const [source, setSource] = useState("");
+  const [focus, setFocus] = useState("");
   const [depth, setDepth] = useState("Standard");
-  const [audience, setAudience] = useState("Team members");
-  const run = () =>
-    ai.generate(`RESEARCH REQUEST
-Topic / question: ${topic}
-Context & purpose: ${context || "Not specified"}
-Depth: ${depth}
-Audience: ${audience}`);
+
+  function runResearch() {
+    ai.generate(`SOURCE TYPE: ${sourceType}
+${sourceType === "Topic" ? "TOPIC OR QUESTION" : "ARTICLE TEXT"}:
+"""
+${source}
+"""
+FOCUS OR AUDIENCE: ${focus || "Not specified"}
+DETAIL LEVEL: ${depth}`);
+  }
+
   return (
-    <ToolLayout icon={Search} title="AI Research Assistant" description="Ask a question — get an organized briefing." canSubmit={topic.trim().length > 0} onGenerate={run} ai={ai}>
-      <Field label="Topic or question" htmlFor="topic"><Input id="topic" placeholder="e.g. Benefits of a 4-day work week" value={topic} onChange={(e) => setTopic(e.target.value)} /></Field>
-      <Field label="Context" htmlFor="context"><Textarea id="context" rows={5} placeholder="Why you need this and what you'll use it for" value={context} onChange={(e) => setContext(e.target.value)} /></Field>
-      <div className="grid grid-cols-2 gap-3">
-        <SelectField id="depth" label="Depth" value={depth} onChange={setDepth} options={["Quick overview", "Standard", "In-depth"]} />
-        <SelectField id="audience" label="Audience" value={audience} onChange={setAudience} options={["Team members", "Executives", "Clients", "Technical experts"]} />
-      </div>
+    <ToolLayout
+      icon={Search}
+      title="AI Research Assistant"
+      description="Summarize a topic or pasted article, then get insights and recommendations. This tool does not browse the live web."
+      canSubmit={source.trim().length > 0}
+      onGenerate={runResearch}
+      ai={ai}
+    >
+      <SelectField id="source-type" label="Research input" value={sourceType} onChange={setSourceType} options={["Topic", "Article"]} />
+      <Field label={sourceType === "Topic" ? "Topic or question" : "Article text"} htmlFor="research-source">
+        <Textarea
+          id="research-source"
+          rows={10}
+          maxLength={40000}
+          placeholder={sourceType === "Topic" ? "e.g. How can teams reduce meeting overload?" : "Paste the article you want summarized..."}
+          value={source}
+          onChange={(event) => setSource(event.target.value)}
+        />
+      </Field>
+      <Field label="Focus or audience (optional)" htmlFor="research-focus">
+        <Textarea id="research-focus" rows={3} maxLength={1000} placeholder="e.g. Recommendations for a small remote team" value={focus} onChange={(event) => setFocus(event.target.value)} />
+      </Field>
+      <SelectField id="research-depth" label="Detail level" value={depth} onChange={setDepth} options={["Brief", "Standard", "Detailed"]} />
     </ToolLayout>
   );
 }

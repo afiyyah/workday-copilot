@@ -19,18 +19,19 @@ export function AppSidebar() {
           </div>
           {!collapsed && (
             <div className="min-w-0 leading-tight">
-              <p className="truncate text-sm font-bold">AI Workplace</p>
-              <p className="truncate text-xs text-sidebar-foreground/60">Productivity Assistant</p>
+              <p className="truncate text-sm font-bold">Workday Copilot</p>
+              <p className="truncate text-xs text-sidebar-foreground/60">AI Productivity Assistant</p>
             </div>
           )}
         </div>
       </SidebarHeader>
       <SidebarContent>
-        <SidebarGroup>
-          <SidebarGroupLabel>Overview</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {NAV.filter((item) => item.url === "/").map((item) => (
+        {(["Overview", "Productivity", "AI assistants", "Wellbeing", "Support"] as const).map((group) => (
+          <SidebarGroup key={group}>
+            <SidebarGroupLabel>{group}</SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                {NAV.filter((item) => item.group === group).map((item) => (
                 <SidebarMenuItem key={item.url}>
                   <SidebarMenuButton asChild isActive={path === item.url} tooltip={item.title}>
                     <Link to={item.url}>
@@ -39,32 +40,16 @@ export function AppSidebar() {
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-        <SidebarGroup>
-          <SidebarGroupLabel>AI tools</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {NAV.filter((item) => item.url !== "/").map((item) => (
-                <SidebarMenuItem key={item.url}>
-                  <SidebarMenuButton asChild isActive={path === item.url} tooltip={item.title}>
-                    <Link to={item.url}>
-                      <item.icon className="h-4 w-4" />
-                      <span>{item.title}</span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
+                ))}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        ))}
       </SidebarContent>
       {!collapsed && (
         <SidebarFooter>
           <p className="px-2 pb-2 text-[11px] leading-snug text-sidebar-foreground/60">
-            AI can make mistakes. Always review outputs.
+            AI can make mistakes. Review all outputs and avoid sharing confidential information.
           </p>
         </SidebarFooter>
       )}

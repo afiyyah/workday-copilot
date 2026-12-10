@@ -4,7 +4,7 @@ import { z } from "zod";
 import { SYSTEM_PROMPTS } from "@/lib/prompts";
 
 const Body = z.object({
-  tool: z.enum(["email", "meeting", "tasks", "research", "chat"]),
+  tool: z.enum(["email", "meeting", "tasks", "mood", "research", "chat"]),
   messages: z
     .array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().min(1).max(60000) }))
     .min(1)

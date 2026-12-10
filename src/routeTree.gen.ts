@@ -10,16 +10,26 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BreathingRouteImport } from './routes/breathing'
 import { Route as ChatRouteImport } from './routes/chat'
 import { Route as EmailRouteImport } from './routes/email'
+import { Route as FeelingRouteImport } from './routes/feeling'
+import { Route as HelpRouteImport } from './routes/help'
+import { Route as JournalRouteImport } from './routes/journal'
 import { Route as MeetingsRouteImport } from './routes/meetings'
 import { Route as PlannerRouteImport } from './routes/planner'
 import { Route as ResearchRouteImport } from './routes/research'
+import { Route as SelfCareRouteImport } from './routes/self-care'
 import { Route as ApiAiRouteImport } from './routes/api/ai'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BreathingRoute = BreathingRouteImport.update({
+  id: '/breathing',
+  path: '/breathing',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ChatRoute = ChatRouteImport.update({
@@ -30,6 +40,21 @@ const ChatRoute = ChatRouteImport.update({
 const EmailRoute = EmailRouteImport.update({
   id: '/email',
   path: '/email',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FeelingRoute = FeelingRouteImport.update({
+  id: '/feeling',
+  path: '/feeling',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HelpRoute = HelpRouteImport.update({
+  id: '/help',
+  path: '/help',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JournalRoute = JournalRouteImport.update({
+  id: '/journal',
+  path: '/journal',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MeetingsRoute = MeetingsRouteImport.update({
@@ -47,6 +72,11 @@ const ResearchRoute = ResearchRouteImport.update({
   path: '/research',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SelfCareRoute = SelfCareRouteImport.update({
+  id: '/self-care',
+  path: '/self-care',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAiRoute = ApiAiRouteImport.update({
   id: '/api/ai',
   path: '/api/ai',
@@ -55,69 +85,104 @@ const ApiAiRoute = ApiAiRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/breathing': typeof BreathingRoute
   '/chat': typeof ChatRoute
   '/email': typeof EmailRoute
+  '/feeling': typeof FeelingRoute
+  '/help': typeof HelpRoute
+  '/journal': typeof JournalRoute
   '/meetings': typeof MeetingsRoute
   '/planner': typeof PlannerRoute
   '/research': typeof ResearchRoute
+  '/self-care': typeof SelfCareRoute
   '/api/ai': typeof ApiAiRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/breathing': typeof BreathingRoute
   '/chat': typeof ChatRoute
   '/email': typeof EmailRoute
+  '/feeling': typeof FeelingRoute
+  '/help': typeof HelpRoute
+  '/journal': typeof JournalRoute
   '/meetings': typeof MeetingsRoute
   '/planner': typeof PlannerRoute
   '/research': typeof ResearchRoute
+  '/self-care': typeof SelfCareRoute
   '/api/ai': typeof ApiAiRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/breathing': typeof BreathingRoute
   '/chat': typeof ChatRoute
   '/email': typeof EmailRoute
+  '/feeling': typeof FeelingRoute
+  '/help': typeof HelpRoute
+  '/journal': typeof JournalRoute
   '/meetings': typeof MeetingsRoute
   '/planner': typeof PlannerRoute
   '/research': typeof ResearchRoute
+  '/self-care': typeof SelfCareRoute
   '/api/ai': typeof ApiAiRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/breathing'
     | '/chat'
     | '/email'
+    | '/feeling'
+    | '/help'
+    | '/journal'
     | '/meetings'
     | '/planner'
     | '/research'
+    | '/self-care'
     | '/api/ai'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/breathing'
     | '/chat'
     | '/email'
+    | '/feeling'
+    | '/help'
+    | '/journal'
     | '/meetings'
     | '/planner'
     | '/research'
+    | '/self-care'
     | '/api/ai'
   id:
     | '__root__'
     | '/'
+    | '/breathing'
     | '/chat'
     | '/email'
+    | '/feeling'
+    | '/help'
+    | '/journal'
     | '/meetings'
     | '/planner'
     | '/research'
+    | '/self-care'
     | '/api/ai'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BreathingRoute: typeof BreathingRoute
   ChatRoute: typeof ChatRoute
   EmailRoute: typeof EmailRoute
+  FeelingRoute: typeof FeelingRoute
+  HelpRoute: typeof HelpRoute
+  JournalRoute: typeof JournalRoute
   MeetingsRoute: typeof MeetingsRoute
   PlannerRoute: typeof PlannerRoute
   ResearchRoute: typeof ResearchRoute
+  SelfCareRoute: typeof SelfCareRoute
   ApiAiRoute: typeof ApiAiRoute
 }
 
@@ -128,6 +193,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/breathing': {
+      id: '/breathing'
+      path: '/breathing'
+      fullPath: '/breathing'
+      preLoaderRoute: typeof BreathingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/chat': {
@@ -142,6 +214,27 @@ declare module '@tanstack/react-router' {
       path: '/email'
       fullPath: '/email'
       preLoaderRoute: typeof EmailRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/feeling': {
+      id: '/feeling'
+      path: '/feeling'
+      fullPath: '/feeling'
+      preLoaderRoute: typeof FeelingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/help': {
+      id: '/help'
+      path: '/help'
+      fullPath: '/help'
+      preLoaderRoute: typeof HelpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/journal': {
+      id: '/journal'
+      path: '/journal'
+      fullPath: '/journal'
+      preLoaderRoute: typeof JournalRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/meetings': {
@@ -165,6 +258,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResearchRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/self-care': {
+      id: '/self-care'
+      path: '/self-care'
+      fullPath: '/self-care'
+      preLoaderRoute: typeof SelfCareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/ai': {
       id: '/api/ai'
       path: '/api/ai'
@@ -177,11 +277,16 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BreathingRoute: BreathingRoute,
   ChatRoute: ChatRoute,
   EmailRoute: EmailRoute,
+  FeelingRoute: FeelingRoute,
+  HelpRoute: HelpRoute,
+  JournalRoute: JournalRoute,
   MeetingsRoute: MeetingsRoute,
   PlannerRoute: PlannerRoute,
   ResearchRoute: ResearchRoute,
+  SelfCareRoute: SelfCareRoute,
   ApiAiRoute: ApiAiRoute,
 }
 export const routeTree = rootRouteImport

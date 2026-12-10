@@ -1,52 +1,69 @@
-# Workday Copilot
+# AI-Powered Workplace Productivity Assistant
+### One integrated workspace for practical AI tools and everyday wellbeing
+By Afiyyah Majiet
 
-Build a modern, responsive web application called AI Workplace Productivity Assistant that helps professionals automate workplace tasks using AI.
+## What is this?
 
-The application should include:
+This is one integrated AI-powered productivity application. It helps people manage everyday workplace tasks with AI-generated emails, meeting summaries, and realistic schedules. Optional wellbeing tools provide brief self-care activities alongside the core productivity features.
 
-Smart Email Generator
+## The problem it addresses
 
-Meeting Notes Summarizer
+People can struggle to write professional emails, summarize long meetings, and plan their day when they are stressed or overwhelmed. The app makes these tasks faster and easier, while offering optional wellbeing support.
 
-AI Task Planner
+## Features
 
-AI Research Assistant
+### Core AI productivity features
 
-AI Chatbot Interface
+1. **Smart Email Generator** — Draft professional emails in Formal, Friendly, and Persuasive tones. Supportive tone is also available.
+2. **Meeting Notes Summarizer** — Turn notes into a summary, decisions, action items, owners, and deadlines.
+3. **AI Task Planner** — Create a realistic daily plan with High, Medium, and Low priorities, including breaks.
+4. **AI Research Assistant** — Summarize a topic or pasted article and provide insights, recommendations, and limitations. It does not browse the live web.
+5. **AI Chatbot** — Have an ongoing conversation about workplace writing, meetings, planning, and other work tasks.
 
-Requirements:
+### Additional wellbeing features
 
-Modern dashboard UI
+6. **How Are You Feeling Today?** — Choose Happy, Okay, Stressed, Sad, or Anxious for a supportive message and three gentle suggestions. This does not diagnose or provide treatment.
+7. **Daily Self-Care Tips** — Browse ideas for sleep, exercise, talking to someone, drinking water, taking a break, and breathing.
+8. **Breathing Exercise** — Follow a paced breathe-in, hold, and breathe-out animation. Pause or stop at any time.
+9. **My Journal** — Write and save private reflections in this browser on this device. Journal entries are not sent to the AI service.
+10. **Get Help** — Find South African support contacts: SADAG at 0800 567 567 and Lifeline at 0861 322 322.
 
-Sidebar navigation
+## Responsible AI and privacy
 
-Responsive design
+- Review AI-generated content before using it. AI can make mistakes.
+- The wellbeing check-in offers general supportive language only. It cannot diagnose, treat, or replace a qualified professional.
+- Avoid sharing personal, identifying, or confidential information with AI tools.
+- Journal entries are stored in browser local storage on the current device. Anyone with access to that browser profile may be able to read them; clearing browser data may delete them.
+- If you feel unsafe, contact someone you trust or seek local emergency support. Young people can speak with a trusted adult. For support in South Africa, call SADAG on 0800 567 567 or Lifeline on 0861 322 322. Helpline availability may change.
 
-Structured AI prompts
+## How to use
 
-Editable AI outputs
+1. Choose a tool from the sidebar or dashboard.
+2. Enter only the information needed for that tool. Journal entries remain on this device.
+3. For AI tools, select **Generate** and review the result.
+4. Edit or copy generated content where those controls are available.
+5. Use the breathing controls to begin, pause, or reset the exercise.
 
-Responsible AI disclaimer
+## Technologies and tools
 
-The design should be clean, modern, and professional, similar to a SaaS platform.
+- React, TypeScript, TanStack Start, and Vite
+- Lovable AI
+- GitHub
+- ChatGPT
 
-This project was built with [Lovable](https://lovable.dev).
+## Team member
 
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/7c6ef498-4bac-434e-9e4c-5dd7f8cab9e6).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+- Afiyyah Majiet
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Requires Node.js and npm.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm install
 npm run dev
 ```
+
+Run the test suite with `npm test` and create a production build with `npm run build`.
+
+This project was built with [Lovable](https://lovable.dev). Continue development in the [Lovable editor](https://lovable.dev/projects/7c6ef498-4bac-434e-9e4c-5dd7f8cab9e6).

@@ -9,9 +9,9 @@ import { useAiGenerate } from "@/hooks/use-ai-stream";
 export const Route = createFileRoute("/planner")({
   head: () => ({
     meta: [
-      { title: "AI Task Planner — AI Workplace Productivity Assistant" },
+      { title: "AI Task Planner — Workplace Productivity Assistant" },
       { name: "description", content: "Prioritize tasks and build a realistic time-blocked plan." },
-      { property: "og:title", content: "AI Task Planner — AI Workplace Productivity Assistant" },
+      { property: "og:title", content: "AI Task Planner — Workplace Productivity Assistant" },
       { property: "og:description", content: "Prioritize tasks and build a realistic time-blocked plan." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
