@@ -7,12 +7,15 @@ import {
   HeadContent,
   Scripts,
   type ErrorComponentProps,
+  useRouterState,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/app/app-sidebar";
 import { ThemeToggle } from "@/components/app/theme-toggle";
+import { QuickSwitcher } from "@/components/app/quick-switcher";
+import { NAV } from "@/components/app/nav";
 import { Toaster } from "@/components/ui/sonner";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -127,6 +130,8 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const path = useRouterState({ select: (state) => state.location.pathname });
+  const currentPage = NAV.find((item) => item.url === path);
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -137,7 +142,13 @@ function RootComponent() {
           <div className="flex min-w-0 flex-1 flex-col">
             <header className="sticky top-0 z-10 flex h-12 items-center gap-3 border-b border-border bg-background px-4">
               <SidebarTrigger />
-              <div className="ml-auto">
+              <div className="hidden items-center gap-2 text-sm sm:flex">
+                <span className="text-muted-foreground">Workspace</span>
+                <span className="text-border">/</span>
+                <span className="font-medium text-foreground">{currentPage?.title ?? "Workspace"}</span>
+              </div>
+              <div className="ml-auto flex items-center gap-2">
+                <QuickSwitcher />
                 <ThemeToggle />
               </div>
             </header>
