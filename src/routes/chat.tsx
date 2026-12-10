@@ -77,7 +77,7 @@ function ChatPage() {
           )}
           {messages.map((m, i) => (
             <div key={i} className={`flex gap-3 ${m.role === "user" ? "flex-row-reverse" : ""}`}>
-              <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${m.role === "user" ? "bg-secondary text-secondary-foreground" : "bg-gradient-primary text-primary-foreground"}`}>
+              <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${m.role === "user" ? "bg-secondary text-secondary-foreground" : "bg-muted text-muted-foreground"}`}>
                 {m.role === "user" ? <User className="h-4 w-4" /> : <Bot className="h-4 w-4" />}
               </div>
               <div className={`group min-w-0 max-w-[85%] rounded-2xl px-4 py-2.5 ${m.role === "user" ? "bg-primary text-primary-foreground" : "bg-muted"}`}>
@@ -113,7 +113,7 @@ function ChatPage() {
             onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void send(input); } }}
             className="max-h-40 min-h-10 resize-none"
           />
-          <Button type="submit" size="icon" aria-label="Send" className="bg-gradient-primary" disabled={!input.trim() || loading}><Send className="h-4 w-4" /></Button>
+          <Button type="submit" size="icon" aria-label="Send" disabled={!input.trim() || loading}><Send className="h-4 w-4" /></Button>
         </form>
       </Card>
       <div className="mt-3"><Disclaimer /></div>

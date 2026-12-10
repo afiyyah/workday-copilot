@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Clock, ShieldCheck, Sparkles, Zap } from "lucide-react";
-import { Card } from "@/components/ui/card";
+import { ArrowRight } from "lucide-react";
 import { Disclaimer } from "@/components/app/disclaimer";
 import { NAV } from "@/components/app/nav";
 
@@ -18,50 +17,33 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const STATS = [
-  { icon: Zap, label: "AI tools", value: "5" },
-  { icon: Clock, label: "Avg. time saved per task", value: "~15 min" },
-  { icon: ShieldCheck, label: "Outputs you can edit", value: "100%" },
-];
-
 function Index() {
   const tools = NAV.filter((n) => n.url !== "/");
   return (
-    <div className="mx-auto max-w-6xl space-y-8">
-      <section className="relative overflow-hidden rounded-2xl bg-gradient-primary p-8 text-primary-foreground shadow-elegant md:p-10">
-        <div className="relative z-10 max-w-2xl">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-foreground/15 px-3 py-1 text-xs font-medium">
-            <Sparkles className="h-3.5 w-3.5" /> AI Workplace Productivity Assistant
-          </span>
-          <h1 className="mt-4 text-3xl font-extrabold tracking-tight md:text-4xl">Spend less time on busywork, more on what matters.</h1>
-          <p className="mt-3 text-primary-foreground/85">Draft emails, summarize meetings, plan your day and research topics — all with structured AI that you stay in control of.</p>
-          <Link to="/email" className="mt-6 inline-flex items-center gap-2 rounded-lg bg-background px-4 py-2 text-sm font-semibold text-primary transition hover:bg-background/90">
-            Start with an email <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-        <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-primary-foreground/10" />
-        <div className="absolute -bottom-20 right-24 h-48 w-48 rounded-full bg-primary-foreground/10" />
-      </section>
-
-      <section className="grid gap-4 sm:grid-cols-3">
-        {STATS.map((s) => (
-          <Card key={s.label} className="flex-row items-center gap-4 p-5">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-foreground"><s.icon className="h-5 w-5" /></div>
-            <div className="min-w-0"><p className="text-2xl font-bold">{s.value}</p><p className="text-xs text-muted-foreground">{s.label}</p></div>
-          </Card>
-        ))}
+    <div className="mx-auto max-w-5xl space-y-8">
+      <section className="space-y-2">
+        <p className="text-xs font-semibold uppercase tracking-wide text-primary">Workspace</p>
+        <h1 className="text-2xl font-semibold tracking-tight">What would you like to work on?</h1>
+        <p className="max-w-2xl text-sm text-muted-foreground">Choose a tool to get started. Review and edit every AI-generated result.</p>
       </section>
 
       <section>
-        <h2 className="mb-4 text-lg font-semibold">Your AI tools</h2>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <h2 className="mb-3 text-sm font-semibold">Tools</h2>
+        <div className="grid border-t border-border sm:grid-cols-2">
           {tools.map((t) => (
-            <Link key={t.url} to={t.url} className="group">
-              <Card className="h-full gap-3 p-5 transition group-hover:-translate-y-0.5 group-hover:border-primary/40 group-hover:shadow-elegant">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-primary text-primary-foreground"><t.icon className="h-5 w-5" /></div>
-                <div><p className="font-semibold">{t.title}</p><p className="text-sm text-muted-foreground">{t.desc}</p></div>
-                <span className="mt-auto inline-flex items-center gap-1 text-sm font-medium text-primary">Open <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" /></span>
-              </Card>
+            <Link
+              key={t.url}
+              to={t.url}
+              className="group flex min-w-0 items-center gap-3 border-b border-border p-4 transition-colors hover:bg-muted/50 sm:odd:border-r sm:odd:pr-5 sm:even:pl-5"
+            >
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground">
+                <t.icon className="h-4 w-4" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-medium">{t.title}</span>
+                <span className="mt-0.5 block text-sm text-muted-foreground">{t.desc}</span>
+              </span>
+              <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-foreground" />
             </Link>
           ))}
         </div>

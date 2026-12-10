@@ -135,14 +135,13 @@ function RootComponent() {
         <div className="flex min-h-screen w-full">
           <AppSidebar />
           <div className="flex min-w-0 flex-1 flex-col">
-            <header className="sticky top-0 z-10 flex h-14 items-center gap-3 border-b border-border bg-background/80 px-4 backdrop-blur">
+            <header className="sticky top-0 z-10 flex h-12 items-center gap-3 border-b border-border bg-background px-4">
               <SidebarTrigger />
-              <span className="text-sm font-medium text-muted-foreground">AI Workplace Productivity Assistant</span>
               <div className="ml-auto">
                 <ThemeToggle />
               </div>
             </header>
-            <main className="flex-1 p-4 md:p-8">
+            <main className="flex-1 p-4 md:p-6">
               <Outlet />
             </main>
           </div>

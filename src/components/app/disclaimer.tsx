@@ -2,8 +2,8 @@ import { ShieldCheck } from "lucide-react";
 
 export function Disclaimer({ compact = false }: { compact?: boolean }) {
   return (
-    <div className="flex items-start gap-2 rounded-lg border border-border bg-muted/60 px-3 py-2 text-xs text-muted-foreground">
-      <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+    <div className="flex items-start gap-2 text-xs text-muted-foreground">
+      <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" />
       <p>
         <span className="font-semibold text-foreground">Responsible AI:</span> AI-generated content can be
         inaccurate or biased. Review and edit every output before using it.

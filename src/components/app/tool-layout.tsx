@@ -30,7 +30,7 @@ export function ToolLayout({ icon, title, description, children, canSubmit, onGe
             }}
           >
             {children}
-            <Button type="submit" className="w-full bg-gradient-primary shadow-elegant" disabled={!canSubmit || ai.loading}>
+            <Button type="submit" className="w-full" disabled={!canSubmit || ai.loading}>
               {ai.loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
               {ai.loading ? "Generating…" : "Generate"}
             </Button>
